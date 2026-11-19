@@ -47,10 +47,18 @@ class Complaint extends Model
      */
     protected static function booted()
     {
+        static::saved(function () {
+            \Illuminate\Support\Facades\Cache::forget('landing_public_stats');
+        });
+
         static::deleting(function ($complaint) {
             if ($complaint->attachment && \Illuminate\Support\Facades\Storage::disk('local')->exists($complaint->attachment)) {
                 \Illuminate\Support\Facades\Storage::disk('local')->delete($complaint->attachment);
             }
+        });
+
+        static::deleted(function () {
+            \Illuminate\Support\Facades\Cache::forget('landing_public_stats');
         });
     }
 }

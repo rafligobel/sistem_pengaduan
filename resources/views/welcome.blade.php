@@ -63,6 +63,13 @@
                     <span>Tentang Kami</span>
                 </a>
 
+                <a href="#statistics" class="sidebar-link" data-nav-link>
+                    <svg class="sidebar-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                    <span>Statistik</span>
+                </a>
+
                 <a href="#gallery" class="sidebar-link" data-nav-link>
                     <svg class="sidebar-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
@@ -164,6 +171,9 @@
                         </li>
                         <li>
                             <a href="#about" class="navbar-link">Tentang Kami</a>
+                        </li>
+                        <li>
+                            <a href="#statistics" class="navbar-link">Statistik</a>
                         </li>
                         <li>
                             <a href="#gallery" class="navbar-link">Galeri</a>
@@ -394,6 +404,175 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ========================================================
+                 SEKSI STATISTIK & REKAPITULASI PENGADUAN PUBLIK
+                 ======================================================== -->
+            <section class="section statistics" id="statistics">
+                <div class="container">
+                    <p class="section-subtitle">Transparansi & Akuntabilitas Publik</p>
+                    <h2 class="h2 section-title">Statistik Laporan Pengaduan</h2>
+                    <p class="section-text">
+                        Keterbukaan informasi rekapitulasi penanganan pengaduan tindak pidana korupsi dan pelanggaran integritas. 
+                        Data disajikan secara agregat kuantitatif demi menjamin kerahasiaan dan perlindungan penuh bagi identitas pelapor.
+                    </p>
+
+                    {{-- 3 KARTU SOROTAN UTAMA --}}
+                    <div class="stats-grid-top">
+
+                        {{-- KARTU 1: TOTAL PENGADUAN DITERIMA --}}
+                        <div class="stat-kpi-card">
+                            <div class="stat-kpi-header">
+                                <span class="stat-kpi-title">Total Aduan Diterima</span>
+                                <span style="font-size: 20px;">📂</span>
+                            </div>
+                            <div class="stat-kpi-value-row">
+                                <span class="stat-kpi-value">{{ $stats['totalComplaints'] }}</span>
+                                <span class="stat-kpi-unit">Laporan</span>
+                            </div>
+                            <p class="stat-kpi-desc">
+                                Akumulasi seluruh pengaduan yang telah tercatat dan ditelaah oleh Inspektorat Kota Gorontalo.
+                            </p>
+                            <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 11px; color: #64748b;">
+                                <span>Terverifikasi: <strong style="color: #059669;">{{ $stats['totalTerverifikasi'] }}</strong></span>
+                                <span>Diproses: <strong style="color: #0284c7;">{{ $stats['totalDiproses'] }}</strong></span>
+                                <span>Menunggu: <strong style="color: #d97706;">{{ $stats['totalMenunggu'] }}</strong></span>
+                            </div>
+                        </div>
+
+                        {{-- KARTU 2: TREN ADUAN BULAN BERJALAN --}}
+                        <div class="stat-kpi-card">
+                            <div class="stat-kpi-header">
+                                <span class="stat-kpi-title">Tren Periode Berjalan</span>
+                                <span class="kpi-trend-badge {{ $stats['trendClass'] }}">
+                                    <span>{{ $stats['trendArrow'] }}</span>
+                                    <span>{{ $stats['trendLabel'] }}</span>
+                                </span>
+                            </div>
+                            <div class="stat-kpi-value-row">
+                                <span class="stat-kpi-value">{{ $stats['thisMonthCount'] }}</span>
+                                <span class="stat-kpi-unit">Laporan ({{ $stats['thisMonthName'] }})</span>
+                            </div>
+                            <p class="stat-kpi-desc">
+                                {{ $stats['trendDesc'] }} ({{ $stats['prevMonthName'] }}: {{ $stats['prevMonthCount'] }} aduan).
+                            </p>
+                            <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #64748b;">
+                                <span>Tahun Berjalan: <strong>{{ $stats['currentYear'] }}</strong></span>
+                            </div>
+                        </div>
+
+                        {{-- KARTU 3: KATEGORI TERBANYAK / FREKUENSI TERTINGGI --}}
+                        <div class="stat-kpi-card kpi-top-category">
+                            <div class="stat-kpi-header">
+                                <span class="stat-kpi-title" style="color: #92400e;">Frekuensi Tertinggi</span>
+                                <span class="top-cat-badge">
+                                    <span>🏆</span>
+                                    <span>Top Kasus</span>
+                                </span>
+                            </div>
+                            @if($stats['topCategory'])
+                                <h3 class="top-cat-name" title="{{ $stats['topCategory']['name'] }}">
+                                    {{ $stats['topCategory']['name'] }}
+                                </h3>
+                                <div class="stat-kpi-value-row" style="margin-bottom: 4px;">
+                                    <span class="stat-kpi-value" style="font-size: 28px; color: #78350f;">{{ $stats['topCategory']['count'] }}</span>
+                                    <span class="stat-kpi-unit" style="color: #92400e; font-weight: 700;">Laporan ({{ $stats['topCategory']['percentage'] }}%)</span>
+                                </div>
+                                <p class="stat-kpi-desc" style="color: #92400e;">
+                                    Kategori aduan yang paling sering dilaporkan masyarakat dan menjadi fokus pengawasan utama APIP.
+                                </p>
+                            @else
+                                <div class="stat-kpi-value-row">
+                                    <span class="stat-kpi-value" style="font-size: 24px; color: #64748b;">0</span>
+                                </div>
+                                <p class="stat-kpi-desc">Belum ada data pengaduan terdaftar.</p>
+                            @endif
+                        </div>
+
+                    </div>
+
+                    {{-- 2 KOLOM: RINCIAN KATEGORI & VISUALISASI GRAFIK --}}
+                    <div class="stats-main-grid">
+
+                        {{-- KOLOM KIRI: RINCIAN JUMLAH BERDASARKAN KATEGORI --}}
+                        <div class="stats-card-box">
+                            <div class="stats-card-head">
+                                <h3 class="stats-card-title">
+                                    <svg width="18" height="18" fill="none" stroke="#2563eb" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    Rincian Jumlah Berdasarkan Kategori
+                                </h3>
+                                <span style="font-size: 11px; font-weight: 700; color: #64748b;">{{ count($stats['categoryCounts']) }} Kategori</span>
+                            </div>
+
+                            <div class="cat-list-wrapper">
+                                @forelse($stats['categoryCounts'] as $index => $cat)
+                                    <div class="cat-item-row">
+                                        <div class="cat-item-info">
+                                            <span class="cat-item-name">
+                                                @if($index === 0 && $cat['count'] > 0)
+                                                    <span style="color: #f59e0b;" title="Frekuensi Pelaporan Tertinggi">★</span>
+                                                @endif
+                                                {{ $cat['name'] }}
+                                            </span>
+                                            <span class="cat-item-badge">
+                                                {{ $cat['count'] }} lap ({{ $cat['percentage'] }}%)
+                                            </span>
+                                        </div>
+                                        <div class="cat-bar-track">
+                                            <div class="cat-bar-fill {{ $index === 0 && $cat['count'] > 0 ? 'highlight-top' : '' }}"
+                                                 style="width: {{ max(4, $cat['percentage']) }}%;"></div>
+                                        </div>
+                                    </div>
+                                @empty
+                                    <p style="text-align: center; color: #94a3b8; font-size: 13px; padding-block: 20px;">
+                                        Belum ada data kategori yang tercatat.
+                                    </p>
+                                @endforelse
+                            </div>
+                        </div>
+
+                        {{-- KOLOM KANAN: GRAFIK VISUALISASI INTERAKTIF --}}
+                        <div class="stats-card-box">
+                            <div class="stats-card-head">
+                                <h3 class="stats-card-title">
+                                    <svg width="18" height="18" fill="none" stroke="#2563eb" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                                    Visualisasi Diagram Tren
+                                </h3>
+                                
+                                <div class="chart-tab-controls">
+                                    <button type="button" class="chart-tab-btn active" id="tab-btn-trend" onclick="switchPublicChart('trend')">
+                                        📈 Tren Bulanan
+                                    </button>
+                                    <button type="button" class="chart-tab-btn" id="tab-btn-cat" onclick="switchPublicChart('category')">
+                                        🍩 Distribusi Kategori
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="chart-wrapper-box" id="box-public-trend-chart">
+                                <canvas id="publicTrendChart"></canvas>
+                            </div>
+
+                            <div class="chart-wrapper-box" id="box-public-cat-chart" style="display: none;">
+                                <canvas id="publicCategoryChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {{-- JAMINAN KERAHASIAAN DAN KEAMANAN IDENTITAS PELAPOR --}}
+                    <div class="privacy-notice-box">
+                        <svg class="privacy-notice-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                        <p class="privacy-notice-text">
+                            <strong>Jaminan Keamanan & Perlindungan Pelapor (Whistleblower Protection):</strong> 
+                            Seluruh data statistik disajikan dalam bentuk agregat kuantitatif untuk transparansi publik tanpa memuat identitas, nama, nomor kontak, maupun uraian rahasia pengaduan. Keamanan dan kerahasiaan pelapor dijamin 100% oleh Inspektorat Kota Gorontalo.
+                        </p>
+                    </div>
+
                 </div>
             </section>
 
@@ -747,6 +926,130 @@
 
     <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    {{-- Chart.js & Public Landing Chart Initialization --}}
+    <script src="{{ asset('js/chart.umd.min.js') }}"></script>
+    <script>
+        let publicTrendChartInstance = null;
+        let publicCategoryChartInstance = null;
+
+        const publicStatsData = {
+            months: @json($stats['monthLabels']),
+            monthlyValues: @json($stats['monthlyValues']),
+            catLabels: @json(array_column($stats['categoryCounts'], 'name')),
+            catCounts: @json(array_column($stats['categoryCounts'], 'count')),
+        };
+
+        function initPublicCharts() {
+            // 1. Line Chart Tren Bulanan
+            const ctxTrend = document.getElementById('publicTrendChart');
+            if (ctxTrend) {
+                publicTrendChartInstance = new Chart(ctxTrend, {
+                    type: 'line',
+                    data: {
+                        labels: publicStatsData.months,
+                        datasets: [{
+                            label: 'Laporan Pengaduan Diterima',
+                            data: publicStatsData.monthlyValues,
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#1d4ed8',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4.5,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#0f172a',
+                                titleFont: { size: 12, weight: 'bold' },
+                                bodyFont: { size: 11 },
+                                padding: 10,
+                                cornerRadius: 8
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11, weight: '600' }, color: '#64748b' }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1, color: '#64748b', font: { size: 11 } },
+                                grid: { color: '#f1f5f9' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 2. Doughnut Chart Distribusi Kategori
+            const ctxCat = document.getElementById('publicCategoryChart');
+            if (ctxCat) {
+                const palette = [
+                    '#3b82f6', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6',
+                    '#06b6d4', '#ec4899', '#14b8a6', '#64748b'
+                ];
+
+                publicCategoryChartInstance = new Chart(ctxCat, {
+                    type: 'doughnut',
+                    data: {
+                        labels: publicStatsData.catLabels.length > 0 ? publicStatsData.catLabels : ['Belum Ada Data'],
+                        datasets: [{
+                            data: publicStatsData.catCounts.length > 0 ? publicStatsData.catCounts : [0],
+                            backgroundColor: palette.slice(0, Math.max(1, publicStatsData.catLabels.length)),
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { font: { size: 11, weight: '600' }, padding: 10 }
+                            }
+                        },
+                        cutout: '62%'
+                    }
+                });
+            }
+        }
+
+        function switchPublicChart(type) {
+            const btnTrend = document.getElementById('tab-btn-trend');
+            const btnCat = document.getElementById('tab-btn-cat');
+            const boxTrend = document.getElementById('box-public-trend-chart');
+            const boxCat = document.getElementById('box-public-cat-chart');
+
+            if (type === 'trend') {
+                btnTrend.classList.add('active');
+                btnCat.classList.remove('active');
+                boxTrend.style.display = 'block';
+                boxCat.style.display = 'none';
+                if (publicTrendChartInstance) publicTrendChartInstance.resize();
+            } else {
+                btnCat.classList.add('active');
+                btnTrend.classList.remove('active');
+                boxTrend.style.display = 'none';
+                boxCat.style.display = 'block';
+                if (publicCategoryChartInstance) publicCategoryChartInstance.resize();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initPublicCharts();
+        });
+    </script>
 
 </body>
 

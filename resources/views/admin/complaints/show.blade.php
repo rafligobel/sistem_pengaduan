@@ -337,39 +337,33 @@
                             </div>
                         @endif
 
-                        {{-- Form Tanggapan Admin --}}
+                        {{-- Form Tanggapan Admin ke Pelapor (Feedback / Komunikasi Resmi) --}}
                         <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-3 mb-3 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                                </svg>
-                                Tanggapi Laporan Pengaduan
-                            </h3>
+                            <div class="border-b border-slate-100 pb-3 mb-3">
+                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    Kirim Tanggapan ke Pelapor
+                                </h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">
+                                    Pesan atau keterangan resmi yang akan tampil di halaman pelacakan tiket pelapor tanpa mengubah alur status laporan.
+                                </p>
+                            </div>
                             <form method="POST" action="{{ route('admin.complaints.respond', $complaint) }}" class="space-y-3">
                                 @csrf
                                 <div>
                                     <label for="content" class="block text-xs font-semibold text-slate-700 mb-1">Isi Tanggapan Resmi</label>
                                     <textarea id="content" name="content" rows="3" required
-                                              class="w-full text-xs rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500"
-                                              placeholder="Tulis penjelasan, hasil konfirmasi, atau tindak lanjut..."></textarea>
-                                </div>
-
-                                <div>
-                                    <label for="status" class="block text-xs font-semibold text-slate-700 mb-1">Perbarui Status (Opsional)</label>
-                                    <select name="status" id="status" class="w-full text-xs rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500">
-                                        <option value="" selected>-- Tetap Gunakan Status Saat Ini ({{ ucfirst($complaint->status) }}) --</option>
-                                        <option value="menunggu">Menunggu</option>
-                                        <option value="diproses">Diproses (Teruskan ke Verifikator)</option>
-                                        <option value="terverifikasi">Terverifikasi</option>
-                                        <option value="ditolak">Ditolak</option>
-                                    </select>
+                                              class="w-full text-xs rounded-lg border-slate-300 focus:border-emerald-500 focus:ring-emerald-500"
+                                              placeholder="Tulis penjelasan, hasil konfirmasi, atau tindak lanjut untuk pelapor..."></textarea>
                                 </div>
 
                                 <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs rounded-lg shadow transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                     </svg>
-                                    Kirim Tanggapan
+                                    Kirim Tanggapan Resmi
                                 </button>
                             </form>
                         </div>

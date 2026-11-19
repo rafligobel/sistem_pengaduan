@@ -105,6 +105,9 @@
                 </div>
             </div>
 
+            {{-- Visualisasi & Rekapitulasi Data Pengaduan (Grafik, Tren & Matriks Rapat) --}}
+            <x-dashboard-chart :chartData="$chartData" />
+
             {{-- Daftar Laporan Yang Perlu Diverifikasi --}}
             <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">

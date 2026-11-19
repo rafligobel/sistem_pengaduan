@@ -28,23 +28,15 @@ class ResponseController extends Controller
 
         $request->validate([
             'content' => 'required|string',
-            'status'  => 'nullable|in:menunggu,diproses,terverifikasi,ditolak'
         ]);
 
-        // 1. Buat Tanggapan
+        // 1. Buat Tanggapan Resmi ke Pelapor (Komunikasi Eksternal)
         Response::create([
             'complaint_id' => $complaint->id,
             'user_id'      => $user->id,
             'content'      => $request->content,
         ]);
 
-        // 2. Update Status Pengaduan (Opsional saat menanggapi)
-        if ($request->filled('status')) {
-            $complaint->update([
-                'status' => $request->status
-            ]);
-        }
-
-        return back()->with('success', 'Tanggapan berhasil dikirim dan status diperbarui.');
+        return back()->with('success', 'Tanggapan resmi berhasil dikirim ke pelapor.');
     }
 }

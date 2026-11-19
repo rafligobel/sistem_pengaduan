@@ -72,6 +72,9 @@
 
             </div>
 
+            {{-- Visualisasi & Rekapitulasi Data Pengaduan (Grafik, Tren & Matriks Rapat) --}}
+            <x-dashboard-chart :chartData="$chartData" />
+
             {{-- Recent Complaints Table --}}
             <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
@@ -146,15 +149,6 @@
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                                 </svg>
                                             </a>
-                                            @if ($complaint->status == 'terverifikasi' || $complaint->status == 'selesai')
-                                                <a href="{{ route('complaints.pdf', $complaint->id) }}" target="_blank" title="Unduh PDF Resmi"
-                                                   class="inline-flex items-center px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded text-xs font-bold transition">
-                                                    <svg class="w-3.5 h-3.5 mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                                    </svg>
-                                                    PDF
-                                                </a>
-                                            @endif
                                         </div>
                                     </td>
                                 </tr>

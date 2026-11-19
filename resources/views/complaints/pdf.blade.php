@@ -325,15 +325,15 @@
 
     {{-- JUDUL DOKUMEN --}}
     <div class="doc-header">
-        <h1 class="doc-title">Laporan Pengaduan Terverifikasi</h1>
+        <h1 class="doc-title">Laporan Pengaduan</h1>
         <p class="doc-sub">
             Tiket: <span class="token-code">#{{ $complaint->token }}</span> &nbsp;|&nbsp;
             Status: <span class="status-badge">Terverifikasi</span>
         </p>
     </div>
 
-    {{-- 1. INFORMASI PENGADUAN & PELAPOR --}}
-    <div class="section-title">1. Informasi Pengaduan &amp; Pelapor</div>
+    {{-- 1. INFORMASI PENGADUAN  --}}
+    <div class="section-title">1. Informasi Pengaduan</div>
     <table class="table-clean">
         <tr>
             <th class="label-cell">Nomor Tiket</th>
@@ -347,30 +347,8 @@
             <th class="label-cell">Tanggal Verifikasi</th>
             <td>{{ $complaint->updated_at->format('d/m/Y H:i') }} WITA</td>
         </tr>
-        <tr>
-            <th class="label-cell">Nama Pelapor</th>
-            <td><strong>{{ $complaint->user->name ?? 'Masyarakat' }}</strong></td>
-            <th class="label-cell">NIK Pelapor</th>
-            <td>
-                @if(!empty($complaint->user->nik))
-                    {{ substr($complaint->user->nik, 0, 6) . '******' . substr($complaint->user->nik, -4) }}
-                @else
-                    -
-                @endif
-            </td>
-        </tr>
-        <tr>
-            <th class="label-cell">Kontak Pelapor</th>
-            <td>{{ $complaint->user->phone ?? '-' }} / {{ $complaint->user->email ?? '-' }}</td>
-            <th class="label-cell">Bukti Lampiran</th>
-            <td>
-                @if(!empty($imageAttachments) || !empty($otherAttachments))
-                    Tersedia ({{ count($imageAttachments) + count($otherAttachments) }} berkas terlampir)
-                @else
-                    Tidak Ada
-                @endif
-            </td>
-        </tr>
+        
+        
     </table>
 
     {{-- 2. RINCIAN PENGADUAN (5W + 1H) --}}
