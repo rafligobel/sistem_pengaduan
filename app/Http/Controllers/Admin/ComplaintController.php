@@ -95,6 +95,9 @@ class ComplaintController extends Controller
             ]);
         }
 
+        // Kirim Notifikasi WhatsApp Pembaruan Status ke Pelapor
+        \App\Services\WhatsAppService::sendComplaintStatusUpdatedNotification($complaint, $note);
+
         // Tentukan pesan sukses berdasarkan peran dan tindakan
         $successMessage = 'Status pengaduan berhasil diperbarui.';
         if ($user->hasRole('verifikator') && !$user->hasRole('admin')) {

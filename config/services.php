@@ -35,4 +35,17 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | WhatsApp Notification Gateway Service
+    |--------------------------------------------------------------------------
+    | Driver: 'fonnte', 'wablas', atau 'log' (untuk simulasi/development)
+    */
+    'whatsapp' => [
+        'enabled'   => env('WA_NOTIFICATIONS_ENABLED', true),
+        'driver'    => env('WA_DRIVER', 'fonnte'),
+        'api_token' => env('WA_API_TOKEN', ''),
+        'api_url'   => env('WA_API_URL', 'https://api.fonnte.com/send'),
+    ],
+
 ];

@@ -68,20 +68,24 @@
                                 </div>
                                 <div>
                                     @if ($complaint->status == 'menunggu' || $complaint->status == 'pending')
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                                            ⏳ Menunggu Telaah Admin
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            Menunggu Telaah Admin
                                         </span>
                                     @elseif($complaint->status == 'diproses' || $complaint->status == 'proses')
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
-                                            ⚙️ Diproses (Diteruskan ke Verifikator)
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                            Diproses (Diteruskan ke Verifikator)
                                         </span>
                                     @elseif($complaint->status == 'terverifikasi' || $complaint->status == 'selesai')
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                            ✅ Terverifikasi (Selesai)
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            Terverifikasi (Selesai)
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
-                                            ❌ Laporan Ditolak
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            Laporan Ditolak
                                         </span>
                                     @endif
                                 </div>
@@ -433,7 +437,9 @@
                             </div>
                         @elseif($complaint->status == 'menunggu')
                             <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
-                                <span class="text-2xl">⏳</span>
+                                <div class="mx-auto w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
                                 <h4 class="font-bold text-xs text-amber-900 mt-2">Menunggu Telaah Awal Admin</h4>
                                 <p class="text-[11px] text-amber-700 mt-1 leading-relaxed">
                                     Laporan ini belum diteruskan ke Verifikator. Admin akan menelaah laporan terlebih dahulu dan mengubah status menjadi "Diproses" sebelum Anda dapat memverifikasinya.
@@ -441,7 +447,9 @@
                             </div>
                         @elseif($complaint->status == 'terverifikasi')
                             <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
-                                <span class="text-2xl">✅</span>
+                                <div class="mx-auto w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
                                 <h4 class="font-bold text-xs text-emerald-900 mt-2">Telah Terverifikasi</h4>
                                 <p class="text-[11px] text-emerald-700 mt-1 mb-3">
                                     Laporan ini telah dinyatakan lolos verifikasi oleh Verifikator.
@@ -456,7 +464,9 @@
                             </div>
                         @elseif($complaint->status == 'ditolak')
                             <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-center">
-                                <span class="text-2xl">❌</span>
+                                <div class="mx-auto w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                </div>
                                 <h4 class="font-bold text-xs text-red-900 mt-2">Laporan Ditolak</h4>
                                 <p class="text-[11px] text-red-700 mt-1">
                                     Laporan ini tidak memenuhi syarat atau telah ditolak.

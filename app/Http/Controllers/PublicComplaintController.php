@@ -144,6 +144,9 @@ class PublicComplaintController extends Controller
             'status'         => 'menunggu',
         ]);
 
+        // Kirim Notifikasi WhatsApp ke Pelapor (jika nomor HP tersedia)
+        \App\Services\WhatsAppService::sendComplaintCreatedNotification($complaint);
+
         session()->forget(['complaint_data', 'complaint_attachments']);
 
         return redirect()->route('complaint.public.finish', $complaint->token);

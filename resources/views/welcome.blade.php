@@ -426,7 +426,9 @@
                         <div class="stat-kpi-card">
                             <div class="stat-kpi-header">
                                 <span class="stat-kpi-title">Total Aduan Diterima</span>
-                                <span style="font-size: 20px;">📂</span>
+                                <span style="color: #2563eb;">
+                                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                </span>
                             </div>
                             <div class="stat-kpi-value-row">
                                 <span class="stat-kpi-value">{{ $stats['totalComplaints'] }}</span>
@@ -467,8 +469,8 @@
                         <div class="stat-kpi-card kpi-top-category">
                             <div class="stat-kpi-header">
                                 <span class="stat-kpi-title" style="color: #92400e;">Frekuensi Tertinggi</span>
-                                <span class="top-cat-badge">
-                                    <span>🏆</span>
+                                <span class="top-cat-badge" style="display: inline-flex; align-items: center; gap: 4px;">
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
                                     <span>Top Kasus</span>
                                 </span>
                             </div>
@@ -512,7 +514,7 @@
                                         <div class="cat-item-info">
                                             <span class="cat-item-name">
                                                 @if($index === 0 && $cat['count'] > 0)
-                                                    <span style="color: #f59e0b;" title="Frekuensi Pelaporan Tertinggi">★</span>
+                                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="color: #f59e0b; flex-shrink: 0;" title="Frekuensi Pelaporan Tertinggi"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                                                 @endif
                                                 {{ $cat['name'] }}
                                             </span>
@@ -543,10 +545,12 @@
                                 
                                 <div class="chart-tab-controls">
                                     <button type="button" class="chart-tab-btn active" id="tab-btn-trend" onclick="switchPublicChart('trend')">
-                                        📈 Tren Bulanan
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="vertical-align: -2px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                        Tren Bulanan
                                     </button>
                                     <button type="button" class="chart-tab-btn" id="tab-btn-cat" onclick="switchPublicChart('category')">
-                                        🍩 Distribusi Kategori
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="vertical-align: -2px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+                                        Distribusi Kategori
                                     </button>
                                 </div>
                             </div>
