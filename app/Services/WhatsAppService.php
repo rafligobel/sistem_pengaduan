@@ -143,10 +143,15 @@ class WhatsAppService
     }
 
     /**
-     * 2. Notifikasi Saat Status Pengaduan Berubah (Diproses / Terverifikasi / Ditolak).
+     * 2. Notifikasi Saat Status Pengaduan Berubah (Hanya Terverifikasi atau Ditolak).
      */
     public static function sendComplaintStatusUpdatedNotification(Complaint $complaint, ?string $note = null): bool
     {
+        // Hanya kirim notifikasi jika status adalah terverifikasi atau ditolak
+        if (!in_array($complaint->status, ['terverifikasi', 'ditolak'])) {
+            return false;
+        }
+
         $complaint->loadMissing(['user', 'category']);
         $reporterPhone = $complaint->user?->phone;
         $reporterName = $complaint->user?->name ?? 'Masyarakat Pelapor';
@@ -154,8 +159,6 @@ class WhatsAppService
         $waktu = now()->format('d M Y, H:i') . ' WITA';
 
         $statusLabels = [
-            'menunggu'      => '⏳ MENUNGGU (Dalam Antrean Telaah)',
-            'diproses'      => '⚙️ DIPROSES (Diteruskan ke Tim Verifikator)',
             'terverifikasi' => '✅ TERVERIFIKASI (Lolos Uji Substantif & Selesai)',
             'ditolak'       => '❌ DITOLAK (Tidak Memenuhi Syarat / Bukti Tidak Cukup)',
         ];
@@ -166,9 +169,9 @@ class WhatsAppService
                  . "*Pembaruan Status Laporan Pengaduan (SI-ADUAN)*\n"
                  . "--------------------------------------------------\n"
                  . "Yth. *{$reporterName}*,\n\n"
-                 . "Disampaikan bahwa laporan pengaduan Anda telah mengalami pembaruan status penanganan:\n\n"
+                 . "Disampaikan bahwa laporan pengaduan Anda telah selesai diperiksa dengan keputusan akhir:\n\n"
                  . "📋 *Nomor Tiket   :* `{$complaint->token}`\n"
-                 . "🔄 *Status Terkini :* *{$statusText}*\n"
+                 . "🔄 *Status Akhir  :* *{$statusText}*\n"
                  . "📅 *Waktu Update   :* {$waktu}\n";
 
         if (!empty($note)) {
@@ -177,13 +180,12 @@ class WhatsAppService
         }
 
         if ($complaint->status === 'terverifikasi') {
-            $pdfUrl = url('/complaints/' . $complaint->id . '/pdf');
-            $message .= "\n📄 Dokumen bukti hasil verifikasi resmi telah diterbitkan dan dapat diunduh melalui tautan sistem.\n";
+            $message .= "\n📄 Dokumen bukti hasil verifikasi resmi telah diterbitkan dan dapat diunduh melalui sistem.\n";
         }
 
         $message .= "\n🔗 *Lihat Rincian Status Lengkap:*\n"
                  . "{$trackingUrl}\n\n"
-                 . "Terima kasih telah bersama-sama mewujudkan tata kelola pemerintahan yang bersih dan akuntabel.\n\n"
+                 . "Terima kasih telah berpartisipasi dalam mewujudkan tata kelola pemerintahan yang bersih dan akuntabel.\n\n"
                  . "Salam integritas,\n"
                  . "*Tim APIP Inspektorat Kota Gorontalo*";
 

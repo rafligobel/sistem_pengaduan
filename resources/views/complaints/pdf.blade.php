@@ -381,7 +381,7 @@
     </table>
 
     {{-- 3. CATATAN HASIL VERIFIKASI --}}
-    <div class="section-title">3. Catatan Hasil Verifikasi</div>
+    <!-- <div class="section-title">3. Catatan Hasil Verifikasi</div>
     @if($complaint->responses && $complaint->responses->count() > 0)
         <table class="table-clean">
             <thead>
@@ -414,15 +414,15 @@
                 </td>
             </tr>
         </table>
-    @endif
+    @endif -->
 
     {{-- 4. PENGESAHAN DOKUMEN --}}
     <table class="signature-table">
         <tr>
             <td>
-                <div class="sig-stamp">
+                <!-- <div class="sig-stamp">
                     &#10003; TERVERIFIKASI RESMI
-                </div>
+                </div> -->
                 <div class="sig-meta">
                     SI-ADUAN Kota Gorontalo<br>
                     Dicetak: {{ $printedAt->format('d/m/Y H:i') }} WITA

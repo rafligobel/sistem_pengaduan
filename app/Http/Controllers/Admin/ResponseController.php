@@ -37,9 +37,6 @@ class ResponseController extends Controller
             'content'      => $request->content,
         ]);
 
-        // Kirim Notifikasi WhatsApp Tanggapan Resmi ke Pelapor
-        \App\Services\WhatsAppService::sendComplaintResponseNotification($complaint, $request->content);
-
         return back()->with('success', 'Tanggapan resmi berhasil dikirim ke pelapor.');
     }
 }
